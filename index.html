@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Bram de Vos, IT-jurist. Visitekaartje en cv.">
 <title>Bram de Vos • Visitekaartje</title>
+<link rel="alternate" hreflang="nl" href="https://bramdevos.me/">
+<link rel="alternate" hreflang="en" href="https://bramdevos.me/en/">
+<link rel="alternate" hreflang="x-default" href="https://bramdevos.me/">
 <style>
 @font-face{font-family:"EB Garamond";src:url("fonts/eb-garamond-500.woff2") format("woff2");font-weight:500;font-style:normal;font-display:swap}
 .letter-garamond{--display:"EB Garamond",Georgia,serif;--display-weight:500;--display-spacing:-.063em}
@@ -65,6 +68,13 @@ html:not(.is-enhanced) .sheet + .sheet{margin-top:24px}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important}}
 .letter-garamond h1,.letter-garamond .back h2,.letter-garamond .back h3{font-family:var(--display);font-weight:var(--display-weight);letter-spacing:var(--display-spacing)}
 @media print{body{background:white}main{display:block;padding:0}.stage{width:100%}.sheet{box-shadow:none}.front,.flip,.preview{display:none!important}.back[hidden]{display:grid!important}.back-side{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+.language{display:flex;align-items:center;gap:4px;font-size:.875rem;line-height:1;text-transform:uppercase;letter-spacing:.07em;color:var(--paper)}
+.language>span,.language>a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:36px}
+.language [aria-current]{font-weight:750}
+.language b{font-weight:400;opacity:.65}
+.front>.language{position:absolute;top:clamp(12px,2.4vw,36px);right:clamp(21px,3.8vw,52px)}
+.side-inner>.language{align-self:flex-start;margin-top:-12px}
+@media print{.language{display:none!important}}
 </style>
 </head>
 <body>
@@ -72,6 +82,7 @@ html:not(.is-enhanced) .sheet + .sheet{margin-top:24px}
 <div class="stage">
   <article class="sheet front" id="kaart" aria-labelledby="name">
     <div class="front-art" aria-hidden="true"></div>
+    <nav class="language" aria-label="Taal"><span aria-current="true" aria-label="Nederlands">NL</span><b aria-hidden="true">/</b><a href="en/" hreflang="en" lang="en" aria-label="English">EN</a></nav>
     <div class="front-copy"><p class="role">IT-jurist</p><h1 id="name"><span>Bram</span><span>de Vos</span></h1></div>
     <nav class="front-actions" aria-label="Contact en cv">
       <a href="mailto:mail@bramdevos.me">E-mail</a><a href="https://linkedin.com/in/brmdevos">LinkedIn</a>
@@ -81,6 +92,7 @@ html:not(.is-enhanced) .sheet + .sheet{margin-top:24px}
   <article class="sheet back" id="cv" aria-labelledby="cv-title">
     <aside class="back-side">
       <div class="side-inner">
+      <nav class="language" aria-label="Taal"><span aria-current="true" aria-label="Nederlands">NL</span><b aria-hidden="true">/</b><a href="en/#cv" hreflang="en" lang="en" aria-label="English">EN</a></nav>
       <div><h2>Bram de Vos</h2><p class="role">IT-jurist</p></div>
       <nav class="side-links" aria-label="Contact"><a href="mailto:mail@bramdevos.me">E-mail</a><a href="https://linkedin.com/in/brmdevos">LinkedIn</a></nav>
       <a class="flip" href="#kaart">Visitekaart</a>
