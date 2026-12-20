@@ -1,46 +1,152 @@
-<!DOCTYPE HTML>
-<!--
-	Aerial by HTML5 UP
-	html5up.net | @ajlkn
-	Free for personal and commercial use under the CCA 3.0 license (html5up.net/license)
--->
-<html>
-	<head>
-		<title>Over Mij</title>
-		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
-		<link rel="stylesheet" href="assets/css/main.css" />
-		<noscript><link rel="stylesheet" href="assets/css/noscript.css" /></noscript>
-	</head>
-	<body class="is-preload">
-		<div id="wrapper">
-			<div id="bg"></div>
-			<div id="overlay"></div>
-			<div id="main">
-
-				<!-- Header -->
-					<header id="header">
-						<h1>Bram de Vos</h1>
-						<p>IT-Jurist</p>
-						<nav>
-							<ul>
-								<li><a href="https://linkedin.com/in/brmdevos" class="icon brands fa-linkedin"><span class="label">Twitter</span></a></li>
-								<li><a href="mailto:mail@bramdevos.me" class="icon solid fa-envelope"><span class="label">Email</span></a></li>
-							</ul>
-						</nav>
-					</header>
-
-				<!-- Footer -->
-					<footer id="footer">
-						<span class="copyright"> Met dank aan <a href="http://html5up.net">HTML5 UP</a>.</span>
-					</footer>
-
-			</div>
-		</div>
-		<script>
-			window.onload = function() { document.body.classList.remove('is-preload'); }
-			window.ontouchmove = function() { return false; }
-			window.onorientationchange = function() { document.body.scrollTop = 0; }
-		</script>
-	</body>
+<!doctype html>
+<html lang="nl" class="letter-garamond">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Bram de Vos, IT-jurist. Visitekaartje en cv.">
+<title>Bram de Vos • Visitekaartje</title>
+<style>
+@font-face{font-family:"EB Garamond";src:url("fonts/eb-garamond-500.woff2") format("woff2");font-weight:500;font-style:normal;font-display:swap}
+.letter-garamond{--display:"EB Garamond",Georgia,serif;--display-weight:500;--display-spacing:-.063em}
+:root{color-scheme:light;--green:#123d35;--pink:#eca391;--ochre:#e5bc56;--paper:#f8eed8;--canvas:#e8e2ca;--ink:#19392f;--serif:Georgia,'Times New Roman',serif;--sans:system-ui,-apple-system,sans-serif}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;color:var(--ink);background:var(--canvas);font:1rem/1.5 var(--sans)}
+main{min-height:100vh;min-height:100svh;display:grid;place-items:center;padding:clamp(16px,5vw,76px)}
+.stage{width:min(100%,1080px);perspective:1700px}
+.sheet{position:relative;box-shadow:0 24px 75px rgba(37,54,30,.19),0 2px 6px rgba(37,54,30,.11);transform-origin:center center;backface-visibility:hidden}
+.front{isolation:isolate;overflow:hidden;background:var(--green);color:var(--paper);min-height:clamp(430px,49vw,560px);display:flex;flex-direction:column;justify-content:space-between;padding:clamp(32px,6.1vw,88px)}
+.front-art{position:absolute;inset:0 0 0 auto;width:clamp(7px,1vw,12px);z-index:-1;background:linear-gradient(to bottom,var(--pink) 0 64%,var(--ochre) 64%)}
+.front-copy{position:relative}
+h1,h2,h3,p{margin:0}
+h1{font:400 clamp(4rem,9.5vw,8.15rem)/.87 var(--serif);letter-spacing:-.088em;margin-left:-.06em}
+h1 span{display:block}
+.role{font-size:.875rem;letter-spacing:.24em;text-transform:uppercase;font-weight:650;margin-bottom:clamp(30px,5vw,52px)}
+.front-actions{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;margin-top:40px}
+a{color:inherit;text-underline-offset:.25em;text-decoration-color:currentColor}
+a:hover{text-decoration-thickness:2px}
+.flip{font-weight:680;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 17px;border:1px solid currentColor;text-decoration:none;background:none;line-height:1.26}
+.flip:hover{background:var(--paper);color:var(--green);border-color:var(--paper)}
+:focus-visible{outline:2px solid currentColor;outline-offset:5px}
+.back{background:var(--paper);display:grid;grid-template-columns:32% 1fr}
+.back-side{position:relative;isolation:isolate;background:var(--green);color:var(--paper);padding:clamp(24px,4.4vw,56px);min-height:100%;display:flex;flex-direction:column;gap:26px}
+.side-inner{position:sticky;top:clamp(24px,4.4vw,56px);display:flex;flex-direction:column;gap:26px}
+.back-side h2{font:400 clamp(2.1rem,4.2vw,3.8rem)/.97 var(--serif);letter-spacing:-.07em}
+.back-side .role{margin:10px 0 0}
+.back-side .side-links{display:flex;flex-wrap:wrap;gap:10px 20px}
+.back-side .flip{align-self:flex-start;z-index:1}
+.cv{padding:clamp(30px,5.15vw,69px);overflow-wrap:anywhere}
+.cv header{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 20px;justify-content:space-between;margin-bottom:clamp(20px,4vw,42px)}
+.cv header h2{font:400 clamp(2.55rem,6.5vw,5.35rem)/.9 var(--serif);letter-spacing:-.07em}
+.cv .entry-list{list-style:none;padding:0;margin:0}
+.cv .entry{padding:16px 0;break-inside:avoid}
+.cv .entry+.entry{border-top:1px solid var(--hairline,#d5cfb6)}
+.cv .entry:last-child{padding-bottom:0}
+.cv .entry h4{font-size:clamp(1rem,1.35vw,1.13rem);font-weight:680;line-height:1.4;margin:0}
+.cv .entry .date{font-size:.875rem;margin:4px 0 0;color:var(--muted,#43594e)}
+.cv .entry .description{margin:8px 0 0;max-width:65ch}
+.cv .back-footer{margin:24px 0 0}
+.cv .back-footer .flip:hover{background:var(--green);color:var(--paper);border-color:var(--green)}
+.cv section{border-top:1px solid var(--line,#aeb19b);padding:clamp(14px,2.4vw,25px) 0}
+.cv section:last-child{padding-bottom:0}
+.cv h3{font:400 1.65rem/1.2 var(--serif);margin-bottom:5px;letter-spacing:-.027em}
+.cv section p{color:var(--muted,#40584b)}
+html:not(.is-enhanced) .sheet + .sheet{margin-top:24px}
+@media(max-width:680px){
+  .back{grid-template-columns:1fr}
+  .back-side{min-height:0;padding:24px}
+  .side-inner{position:static;gap:14px}
+  .front{min-height:clamp(420px,68svh,550px);padding:30px}
+  .front-copy .role{margin-bottom:20px}
+  h1{font-size:clamp(3.35rem,12vw,5.9rem)}
+  .front-actions{align-items:center;gap:12px 17px;margin-top:24px}
+  .front-actions .flip{order:-1;flex:0 0 auto}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important}}
+.letter-garamond h1,.letter-garamond .back h2,.letter-garamond .back h3{font-family:var(--display);font-weight:var(--display-weight);letter-spacing:var(--display-spacing)}
+@media print{body{background:white}main{display:block;padding:0}.stage{width:100%}.sheet{box-shadow:none}.front,.flip,.preview{display:none!important}.back[hidden]{display:grid!important}.back-side{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<main>
+<div class="stage">
+  <article class="sheet front" id="kaart" aria-labelledby="name">
+    <div class="front-art" aria-hidden="true"></div>
+    <div class="front-copy"><p class="role">IT-jurist</p><h1 id="name"><span>Bram</span><span>de Vos</span></h1></div>
+    <nav class="front-actions" aria-label="Contact en cv">
+      <a href="mailto:mail@bramdevos.me">E-mail</a><a href="https://linkedin.com/in/brmdevos">LinkedIn</a>
+      <a class="flip" href="#cv">Bekijk cv</a>
+    </nav>
+  </article>
+  <article class="sheet back" id="cv" aria-labelledby="cv-title">
+    <aside class="back-side">
+      <div class="side-inner">
+      <div><h2>Bram de Vos</h2><p class="role">IT-jurist</p></div>
+      <nav class="side-links" aria-label="Contact"><a href="mailto:mail@bramdevos.me">E-mail</a><a href="https://linkedin.com/in/brmdevos">LinkedIn</a></nav>
+      <a class="flip" href="#kaart">Visitekaart</a>
+      </div>
+    </aside>
+    <div class="cv">
+      <header><h2 id="cv-title">Curriculum vitae</h2></header>
+      <section aria-labelledby="werk"><h3 id="werk">Werkervaring</h3>
+        <ol class="entry-list">
+          <li class="entry"><h4>(Senior) Legal Counsel <span aria-hidden="true">·</span> ICTRecht</h4><p class="date">Oktober 2016 – heden · Amsterdam</p><p class="description">ICTRecht levert deskundig en praktisch juridisch advies over ICT en is met meer dan 150 medewerkers het grootste adviesbureau op dit gebied in de Benelux. Als legal counsel ben ik het eerste aanspreekpunt voor verschillende belangrijke klanten van ICTRecht.</p></li>
+          <li class="entry"><h4>(Hoofd)docent <span aria-hidden="true">·</span> ICTRecht Academy</h4><p class="date">Juni 2018 – heden</p><p class="description">De ICTRecht Academy biedt een volledig opleidingsprogramma voor juridische professionals die zich willen specialiseren in het ICT-recht en is geaccrediteerd door de Nederlandse Orde van Advocaten en de International Association of Privacy Professionals. Ik verzorg trainingen op het gebied van ICT-contracten en cloud computing.</p></li>
+          <li class="entry"><h4>Onderzoeksstagiair <span aria-hidden="true">·</span> Bits of Freedom</h4><p class="date">November 2015 – december 2015</p><p class="description">Onderzoek naar de handhavingsbevoegdheden van het College bescherming persoonsgegevens (nu: Autoriteit Persoonsgegevens) onder de Wet bescherming persoonsgegevens en de Algemene Verordening Gegevensbescherming. Daarnaast artikelen voor de blogs van Bits of Freedom en European Digital Rights.</p></li>
+          <li class="entry"><h4>Juridisch stagiair <span aria-hidden="true">·</span> Visser Schaap &amp; Kreijger</h4><p class="date">September 2015 – oktober 2015</p><p class="description">Ondersteuning in dossiers op het gebied van intellectuele eigendom, media en mededinging, onder meer voor Nederlandse en internationaal opererende retailbedrijven, merkhouders en non-profitorganisaties. Literatuur- en jurisprudentieonderzoek en concepten voor processtukken.</p></li>
+          <li class="entry"><h4>Stagiair prof. mr. D.J.G. Visser <span aria-hidden="true">·</span> Universiteit Leiden</h4><p class="date">April 2015 – juni 2015</p><p class="description">Ondersteuning bij wetenschappelijke publicaties op het terrein van het intellectuele-eigendomsrecht; bijwerken en redigeren van een bundel jurisprudentiesamenvattingen over Europees merkenrecht.</p></li>
+          <li class="entry"><h4>Redacteur Inform@il <span aria-hidden="true">·</span> Studievereniging voor Informatierecht</h4><p class="date">September 2014 – augustus 2015 · parttime</p><p class="description">Artikelen over de masteropleiding Informatierecht (UvA) en het informatierecht voor de blog en het tijdschrift <em>Inform@il</em>.</p></li>
+          <li class="entry"><h4>Schrijfcoach <span aria-hidden="true">·</span> Academisch Schrijfcentrum Nijmegen</h4><p class="date">April 2013 – december 2014 · parttime</p><p class="description">Non-directieve een-op-eenbegeleiding van studenten en promovendi van de Radboud Universiteit bij academisch schrijven, en trainingen over een efficiënt schrijfproces en academische schrijfstijl.</p></li>
+          <li class="entry"><h4>Juridisch medewerker <span aria-hidden="true">·</span> Stichting Rechtswinkel Nijmegen-Oost</h4><p class="date">Januari 2013 – december 2013 · parttime</p><p class="description">Inloopspreekuren voor gratis juridisch advies over onder meer arbeids-, bestuurs- en huurrecht; opstellen van ingebrekestellingen en andere juridische documenten.</p></li>
+        </ol>
+      </section>
+      <section aria-labelledby="opleiding"><h3 id="opleiding">Opleiding</h3>
+        <ol class="entry-list">
+          <li class="entry"><h4>Postacademisch certificaat IT, data en recht <span aria-hidden="true">·</span> Grotius Academie</h4><p class="date">September 2023 – mei 2024 · cijfer 8,2 · met lof</p></li>
+          <li class="entry"><h4>Financieel recht <span aria-hidden="true">·</span> Universiteit van Amsterdam (Open UvA)</h4><p class="date">2018 · cijfer 9,0</p></li>
+          <li class="entry"><h4>IT en recht <span aria-hidden="true">·</span> ICTRecht Academy</h4><p class="date">2017 – 2018 · cijfer 9,4</p></li>
+          <li class="entry"><h4>Master Informatierecht <span aria-hidden="true">·</span> Universiteit van Amsterdam</h4><p class="date">2014 – 2016 · cijfer 8,0</p></li>
+          <li class="entry"><h4>Bachelor Rechtsgeleerdheid <span aria-hidden="true">·</span> Radboud Universiteit</h4><p class="date">2011 – 2014 · cijfer 7,7</p></li>
+        </ol>
+      </section>
+    </div>
+  </article>
+</div>
+</main>
+<script>
+(() => {
+  const fronts = [document.querySelector('#kaart'), document.querySelector('#cv')];
+  let current = location.hash === '#cv' ? 1 : 0, busy = false;
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  document.documentElement.classList.add('is-enhanced');
+  fronts[1-current].hidden = true;
+  async function change(next, animate) {
+    if (busy || next === current) return;
+    busy = true;
+    const before = fronts[current], after = fronts[next], sign = next ? 1 : -1;
+    const move = animate && !motion.matches && typeof before.animate === 'function';
+    const turn = (node,a,b) => node.animate([{transform:'rotateY('+a+'deg)'},{transform:'rotateY('+b+'deg)'}],{duration:225,easing:'ease-in-out',fill:'both'});
+    let out, incoming;
+    try {
+      if (move) {out=turn(before,0,sign*-89);await out.finished.catch(()=>{});}
+      before.hidden=true;
+      out?.cancel();
+      after.hidden=false;
+      current=next;
+      window.scrollTo(0,0);
+      if (move) {incoming=turn(after,sign*89,0);await incoming.finished.catch(()=>{});incoming.cancel();}
+      after.querySelector('.flip').focus({preventScroll:true});
+    } finally {busy=false;}
+  }
+  for(const [i,face] of fronts.entries()) face.querySelector('.flip').addEventListener('click', e => {
+    if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.button!==0) return;
+    e.preventDefault();
+    if (busy) return;
+    history.replaceState(null,'',i ? location.pathname+location.search : '#cv');
+    change(1-i,true);
+  });
+  addEventListener('hashchange',()=>change(location.hash==='#cv'?1:0,false));
+})();
+</script>
+</body>
 </html>
